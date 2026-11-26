@@ -1,0 +1,207 @@
+{
+  "shop": {
+    "id": "shop-001",
+    "name": "Demo Running Shop",
+    "stock_updated": "2026-11-20"
+  },
+  "products": [
+    {
+      "id": "P001",
+      "brand": "Stridewell",
+      "model": "Cloudpath 3",
+      "price": 140,
+      "surface": "road",
+      "cushioning": "soft",
+      "width": "standard",
+      "use": "daily training",
+      "drop_mm": 10,
+      "weight_g": 290,
+      "description": "High-stack foam midsole for long road runs.",
+      "stock": {
+        "7": 2,
+        "8": 3,
+        "9": 0,
+        "10": 1,
+        "11": 2
+      }
+    },
+    {
+      "id": "P002",
+      "brand": "Trailhawk",
+      "model": "Ridge GTX",
+      "price": 155,
+      "surface": "trail",
+      "cushioning": "medium",
+      "width": "standard",
+      "use": "trail running",
+      "drop_mm": 6,
+      "weight_g": 320,
+      "description": "Deep lugged outsole and waterproof upper for muddy trails.",
+      "stock": {
+        "8": 1,
+        "9": 2,
+        "10": 2,
+        "11": 0
+      }
+    },
+    {
+      "id": "P003",
+      "brand": "Pacer",
+      "model": "Tempo Lite",
+      "price": 85,
+      "surface": "road",
+      "cushioning": "firm",
+      "width": "narrow",
+      "use": "racing",
+      "drop_mm": 8,
+      "weight_g": 210,
+      "description": "Lightweight shoe for faster runs and races.",
+      "stock": {
+        "6": 1,
+        "7": 2,
+        "8": 2,
+        "9": 1
+      }
+    },
+    {
+      "id": "P004",
+      "brand": "Nike",
+      "model": "Pegasus 41",
+      "price": 130,
+      "surface": "road",
+      "cushioning": "medium",
+      "width": "standard",
+      "use": "daily training",
+      "drop_mm": 10,
+      "weight_g": 297,
+      "description": "Versatile everyday road-running shoe with responsive cushioning and a smooth ride.",
+      "stock": {
+        "7": 4,
+        "8": 6,
+        "9": 8,
+        "10": 5,
+        "11": 3
+      }
+    },
+    {
+      "id": "P005",
+      "brand": "ASICS",
+      "model": "Gel-Nimbus 26",
+      "price": 180,
+      "surface": "road",
+      "cushioning": "soft",
+      "width": "standard",
+      "use": "long runs",
+      "drop_mm": 8,
+      "weight_g": 305,
+      "description": "Highly cushioned road-running shoe designed for comfortable longer distances.",
+      "stock": {
+        "7": 3,
+        "8": 5,
+        "9": 7,
+        "10": 6,
+        "11": 4
+      }
+    },
+    {
+      "id": "P006",
+      "brand": "Adidas",
+      "model": "Supernova Rise",
+      "price": 140,
+      "surface": "road",
+      "cushioning": "medium",
+      "width": "standard",
+      "use": "daily training",
+      "drop_mm": 10,
+      "weight_g": 277,
+      "description": "Balanced daily trainer offering reliable cushioning and stability for regular road runs.",
+      "stock": {
+        "7": 5,
+        "8": 4,
+        "9": 6,
+        "10": 7,
+        "11": 3
+      }
+    },
+    {
+      "id": "P007",
+      "brand": "New Balance",
+      "model": "Fresh Foam X 1080v13",
+      "price": 190,
+      "surface": "road",
+      "cushioning": "soft",
+      "width": "wide",
+      "use": "long runs",
+      "drop_mm": 6,
+      "weight_g": 262,
+      "description": "Plush cushioned running shoe with a smooth feel for comfortable longer road sessions.",
+      "stock": {
+        "7": 2,
+        "8": 4,
+        "9": 5,
+        "10": 6,
+        "11": 3
+      }
+    },
+    {
+      "id": "P008",
+      "brand": "Puma",
+      "model": "Deviate Nitro 2",
+      "price": 160,
+      "surface": "road",
+      "cushioning": "firm",
+      "width": "standard",
+      "use": "racing",
+      "drop_mm": 6,
+      "weight_g": 260,
+      "description": "Lightweight performance running shoe with responsive cushioning for faster road workouts.",
+      "stock": {
+        "7": 3,
+        "8": 5,
+        "9": 4,
+        "10": 6,
+        "11": 2
+      }
+    },
+    {
+      "id": "P009",
+      "brand": "Brooks",
+      "model": "Ghost 16",
+      "price": 150,
+      "surface": "road",
+      "cushioning": "medium",
+      "width": "wide",
+      "use": "daily training",
+      "drop_mm": 12,
+      "weight_g": 269,
+      "description": "Comfortable neutral daily trainer offering dependable cushioning and smooth transitions.",
+      "stock": {
+        "7": 4,
+        "8": 6,
+        "9": 5,
+        "10": 4,
+        "11": 3
+      }
+    },
+    {
+      "id": "P010",
+      "brand": "Saucony",
+      "model": "Endorphin Speed 4",
+      "price": 190,
+      "surface": "road",
+      "cushioning": "medium",
+      "width": "standard",
+      "use": "racing",
+      "drop_mm": 8,
+      "weight_g": 233,
+      "description": "Lightweight responsive road-running shoe suited to tempo sessions and race-day performance.",
+      "stock": {
+        "7": 2,
+        "8": 4,
+        "9": 6,
+        "10": 5,
+        "11": 3
+      }
+    }
+  ]
+}
