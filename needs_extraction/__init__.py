@@ -1,4 +1,4 @@
-from needs_extraction.base import NeedsExtractor
+from needs_extraction.base import NeedsExtractor, ExtractionError
 from needs_extraction.mock import MockNeedsExtractor
 
 
