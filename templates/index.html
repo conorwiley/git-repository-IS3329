@@ -1,215 +1,177 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-<meta charset="utf-8">
-
-<title>Running Shoe Assistant</title>
-
-<style>
-
-body { font-family: sans-serif; max-width: 720px; margin: 2rem auto; }
-
-textarea { width: 100%; height: 6rem; }
-
-label { display: block; margin: .3rem 0; }
-
-.card { border: 1px solid #ccc; padding: .8rem; margin: .5rem 0; border-radius: 6px; }
-
-.warning { background: #fff3cd; padding: .8rem; border-radius: 6px; }
-
-</style>
+  <meta charset="utf-8">
+  <title>Running Shoe Assistant</title>
+  <style>
+    body { font-family: sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.4; }
+    textarea { width: 100%; height: 6rem; font: inherit; }
+    label { display: block; margin: .3rem 0; }
+    label span { display: inline-block; width: 7rem; }
+    button { padding: .5rem 1rem; font: inherit; cursor: pointer; }
+    button:disabled { cursor: wait; opacity: .6; }
+    .card { border: 1px solid #ccc; padding: .8rem; margin: .5rem 0; border-radius: 6px; }
+    .warning { background: #fff3cd; padding: .8rem; border-radius: 6px; }
+    .safety { background: #f8d7da; padding: .8rem; border-radius: 6px; }
+    .info { color: #555; font-size: .9rem; }
+    .ai-label { background: #e7f1ff; padding: .5rem .8rem; border-radius: 6px; }
+  </style>
 </head>
 <body>
-
-<h1>Running Shoe Assistant</h1>
-
-<p>Record shoe needs only. Do not enter names, contact details or health details.</p>
-
-<h2>1. Customer needs</h2>
-
-<textarea id="notes" placeholder="e.g. soft road shoes for a marathon, size 9, budget 120"></textarea>
-
-<button id="build-btn">Build profile</button>
-
-<div id="messages"></div>
-
-<div id="profile-section" hidden>
-
-<h2>2. Check the profile</h2>
-
-<form id="profile-form" onsubmit="return false"></form>
-
-<button id="find-btn">Find shoes</button>
-
-</div>
-
-<div id="results-section" hidden>
-
-<h2>3. Shortlist</h2>
-
-<p><em>AI-generated suggestions. Check each one before showing the customer.</em></p>
-
-<div id="results"></div>
-
-</div>
-
-<script>
-
-const FIELDS = ["size", "budget", "width", "surface", "cushioning", "use"];
-
-async function postJson(url, body) {
-
-const response = await fetch(url, {
-
-method: "POST",
-
-headers: {"Content-Type": "application/json"},
-
-body: JSON.stringify(body),
-
-});
-
-return response.json();
-
-}
-
-function showMessages(messages) {
-
-const box = document.getElementById("messages");
-
-box.innerHTML = "";
-
-for (const text of messages || []) {
-
-const p = document.createElement("p");
-
-p.className = "warning";
-
-p.textContent = text;
-
-box.appendChild(p);
-
-}
-
-}
-
-function showProfile(profile) {
-
-const form = document.getElementById("profile-form");
-
-form.innerHTML = "";
-
-for (const field of FIELDS) {
-
-const label = document.createElement("label");
-
-label.textContent = field + ": ";
-
-const input = document.createElement("input");
-
-input.name = field;
-
-input.value = profile[field] ?? "";
-
-label.appendChild(input);
-
-form.appendChild(label);
-
-}
-
-document.getElementById("profile-section").hidden = false;
-
-}
-
-function readProfile() {
-
-const profile = {};
-
-for (const field of FIELDS) {
-
-profile[field] = document.querySelector(`[name=${field}]`).value.trim();
-
-}
-
-return profile;
-
-}
-
-function showShortlist(items) {
-
-const results = document.getElementById("results");
-
-results.innerHTML = "";
-
-for (const item of items) {
-
-const card = document.createElement("div");
-
-card.className = "card";
-
-const title = document.createElement("strong");
-
-title.textContent = `${item.brand} ${item.model} (€${item.price})`;
-
-const reason = document.createElement("p");
-
-reason.textContent = "Why: " + item.reason;
-
-const tradeOff = document.createElement("p");
-
-tradeOff.textContent = "Trade-off: " + item.trade_off;
-
-card.append(title, reason, tradeOff);
-
-results.appendChild(card);
-
-}
-
-document.getElementById("results-section").hidden = items.length === 0;
-
-}
-
-document.getElementById("build-btn").addEventListener("click", async () => {
-
-const data = await postJson("/profiles", {notes: document.getElementById("notes").value});
-
-showMessages(data.messages);
-
-showShortlist([]);
-
-if (data.profile) {
-
-showProfile(data.profile);
-
-if (data.missing.length) showMessages([`Please fill in: ${data.missing.join(", ")}`]);
-
-} else {
-
-document.getElementById("profile-section").hidden = true;
-
-}
-
-});
-
-document.getElementById("find-btn").addEventListener("click", async () => {
-
-const data = await postJson("/recommendations", {profile: readProfile()});
-
-const messages = data.messages || [];
-
-if (data.status === "ai_error" && data.products) {
-
-messages.push("In stock now: " + data.products.map(p => `${p.brand} ${p.model}`).join(", "));
-
-}
-
-showMessages(messages);
-
-showShortlist(data.shortlist || []);
-
-});
-
-</script>
+  <h1>Running Shoe Assistant</h1>
+  <p>Record shoe needs only. Do not enter names, contact details or health details.</p>
+  <p class="info">Suggestions come from: <strong>{{ ai_label }}</strong></p>
+
+  <h2>1. Customer needs</h2>
+  <textarea id="notes" placeholder="e.g. soft road shoes for a marathon, size 9, budget 150"></textarea>
+  <button id="build-btn">Build profile</button>
+  <div id="messages"></div>
+
+  <div id="profile-section" hidden>
+    <h2>2. Check the profile</h2>
+    <p class="info">The AI filled these in from your notes. Correct anything that is wrong before searching.</p>
+    <form id="profile-form" onsubmit="return false"></form>
+    <button id="find-btn">Find shoes</button>
+  </div>
+
+  <div id="results-section" hidden>
+    <h2>3. Shortlist</h2>
+    <p class="ai-label"><strong>AI-generated suggestions.</strong> Check each one before showing the customer.</p>
+    <div id="results"></div>
+  </div>
+
+  <div id="manual-section" hidden>
+    <h2>3. In stock for manual search</h2>
+    <div id="manual"></div>
+  </div>
+
+  <p id="stock-date" class="info"></p>
+
+  <script>
+    const FIELDS = ["size", "budget", "width", "surface", "cushioning", "use"];
+
+    async function postJson(url, body) {
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(body),
+        });
+        return await response.json();
+      } catch (error) {
+        return {status: "network_error",
+                messages: ["Could not reach the assistant. Check the app is running, then try again."]};
+      }
+    }
+
+    async function withBusyButton(button, busyText, action) {
+      const original = button.textContent;
+      button.disabled = true;
+      button.textContent = busyText;
+      try {
+        await action();
+      } finally {
+        button.disabled = false;
+        button.textContent = original;
+      }
+    }
+
+    function showMessages(messages) {
+      const box = document.getElementById("messages");
+      box.innerHTML = "";
+      for (const text of messages || []) {
+        const p = document.createElement("p");
+        p.className = text.startsWith("Safety check") ? "safety" : "warning";
+        p.textContent = text;
+        box.appendChild(p);
+      }
+    }
+
+    function showProfile(profile) {
+      const form = document.getElementById("profile-form");
+      form.innerHTML = "";
+      for (const field of FIELDS) {
+        const label = document.createElement("label");
+        const name = document.createElement("span");
+        name.textContent = field + ":";
+        const input = document.createElement("input");
+        input.name = field;
+        input.value = profile[field] ?? "";
+        label.append(name, input);
+        form.appendChild(label);
+      }
+      document.getElementById("profile-section").hidden = false;
+    }
+
+    function readProfile() {
+      const profile = {};
+      for (const field of FIELDS) {
+        profile[field] = document.querySelector(`[name=${field}]`).value.trim();
+      }
+      return profile;
+    }
+
+    function showShortlist(items) {
+      const results = document.getElementById("results");
+      results.innerHTML = "";
+      for (const item of items) {
+        const card = document.createElement("div");
+        card.className = "card";
+        const title = document.createElement("strong");
+        title.textContent = `${item.brand} ${item.model} (€${item.price})`;
+        const reason = document.createElement("p");
+        reason.textContent = "Why: " + item.reason;
+        const tradeOff = document.createElement("p");
+        tradeOff.textContent = "Trade-off: " + item.trade_off;
+        const facts = document.createElement("p");
+        facts.className = "info";
+        facts.textContent = `Catalogue: ${item.surface}, ${item.cushioning} cushioning, ${item.width} width, ${item.weight_g}g`;
+        card.append(title, reason, tradeOff, facts);
+        results.appendChild(card);
+      }
+      document.getElementById("results-section").hidden = items.length === 0;
+    }
+
+    function showManualList(products) {
+      const manual = document.getElementById("manual");
+      manual.innerHTML = "";
+      for (const product of products || []) {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.textContent = `${product.brand} ${product.model} (€${product.price}): ` +
+                           `${product.surface}, ${product.cushioning} cushioning, ${product.width} width`;
+        manual.appendChild(card);
+      }
+      document.getElementById("manual-section").hidden = !(products && products.length);
+    }
+
+    function showStockDate(date) {
+      document.getElementById("stock-date").textContent = date ? `Stock last updated: ${date}` : "";
+    }
+
+    const buildBtn = document.getElementById("build-btn");
+    buildBtn.addEventListener("click", () => withBusyButton(buildBtn, "Reading notes…", async () => {
+      const data = await postJson("/profiles", {notes: document.getElementById("notes").value});
+      showMessages(data.messages);
+      showShortlist([]);
+      showManualList([]);
+      if (data.profile) {
+        showProfile(data.profile);
+        if (data.missing.length) showMessages([`Please fill in: ${data.missing.join(", ")}`]);
+      } else {
+        document.getElementById("profile-section").hidden = true;
+      }
+    }));
+
+    const findBtn = document.getElementById("find-btn");
+    findBtn.addEventListener("click", () => withBusyButton(findBtn, "Finding shoes…", async () => {
+      const data = await postJson("/recommendations", {profile: readProfile()});
+      showMessages(data.messages);
+      showShortlist(data.shortlist || []);
+      showManualList(data.products);
+      showStockDate(data.stock_updated);
+    }));
+  </script>
 </body>
 </html>
