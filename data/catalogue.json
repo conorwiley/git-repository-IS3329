@@ -65,7 +65,7 @@
     },
     {
       "id": "P004",
-      "brand": "Nike",
+      "brand": "Roadline",
       "model": "Pegasus 41",
       "price": 130,
       "surface": "road",
@@ -85,7 +85,7 @@
     },
     {
       "id": "P005",
-      "brand": "ASICS",
+      "brand": "Kinetic",
       "model": "Gel-Nimbus 26",
       "price": 180,
       "surface": "road",
@@ -105,7 +105,7 @@
     },
     {
       "id": "P006",
-      "brand": "Adidas",
+      "brand": "Velora",
       "model": "Supernova Rise",
       "price": 140,
       "surface": "road",
@@ -125,7 +125,7 @@
     },
     {
       "id": "P007",
-      "brand": "New Balance",
+      "brand": "Northfield",
       "model": "Fresh Foam X 1080v13",
       "price": 190,
       "surface": "road",
@@ -145,7 +145,7 @@
     },
     {
       "id": "P008",
-      "brand": "Puma",
+      "brand": "Apex",
       "model": "Deviate Nitro 2",
       "price": 160,
       "surface": "road",
@@ -165,7 +165,7 @@
     },
     {
       "id": "P009",
-      "brand": "Brooks",
+      "brand": "Harbour",
       "model": "Ghost 16",
       "price": 150,
       "surface": "road",
@@ -185,7 +185,7 @@
     },
     {
       "id": "P010",
-      "brand": "Saucony",
+      "brand": "Summit",
       "model": "Endorphin Speed 4",
       "price": 190,
       "surface": "road",

@@ -31,3 +31,10 @@ def find_products(profile: dict, shop: dict, catalogue: dict = None) -> list:
         matches.append(product)
 
     return matches
+
+
+
+def stock_last_updated(catalogue: dict = None) -> str:
+    if catalogue is None:
+        catalogue = load_catalogue()
+    return catalogue["shop"].get("stock_updated", "unknown")

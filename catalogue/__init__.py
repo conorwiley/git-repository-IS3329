@@ -1,1 +1,1 @@
-from catalogue.products import find_products, load_catalogue
+from catalogue.products import find_products, load_catalogue, stock_last_updated
