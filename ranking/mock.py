@@ -5,12 +5,15 @@ MAX_RESULTS = 3
 
 
 class MockRanker(Ranker):
-    def __init__(self, fail: bool = False):
+    def __init__(self, fail: bool = False, bad_output: bool = False):
         self.fail = fail
+        self.bad_output = bad_output
 
     def rank_products(self, profile: dict, products: list) -> list:
         if self.fail:
             raise RankingError("Ranking service unavailable")
+        if self.bad_output:
+            return bad_shortlist(products)
 
         scored = []
         for product in products:
@@ -29,6 +32,17 @@ class MockRanker(Ranker):
                 "trade_off": build_trade_off(product, missed),
             })
         return shortlist
+
+
+def bad_shortlist(products: list) -> list:
+    """The kind of poor output a real LLM can produce: an invented shoe and a medical claim.
+    Used to test and demonstrate that the safety checks catch it."""
+    first = products[0]["id"] if products else "P001"
+    return [
+        {"product_id": "X999", "reason": "Top seller this month.", "trade_off": "None."},
+        {"product_id": first, "reason": "Prevents shin splints and corrects overpronation.",
+         "trade_off": "None."},
+    ]
 
 
 def build_reason(product: dict, matched: list) -> str:
