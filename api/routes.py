@@ -40,3 +40,10 @@ def recommendations():
 
     shop = get_current_staff()["shop"]
     return jsonify(create_shortlist(profile, shop))
+
+
+
+@api.app_errorhandler(500)
+def server_error(error):
+    return jsonify({"status": "server_error",
+                    "messages": ["Something went wrong. Nothing was saved. Try again or use manual stock search."]}), 500
